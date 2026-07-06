@@ -155,6 +155,15 @@
 
     const center = [25.0339, 121.5645];
 
+    L.Icon.Default.mergeOptions({
+      iconRetinaUrl:
+        "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
+      iconUrl:
+        "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+      shadowUrl:
+        "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+    });
+
     const map = L.map(mapEl, {
       scrollWheelZoom: false,
     }).setView(center, 14);
@@ -171,7 +180,9 @@
       map.invalidateSize();
     }
 
+    refreshMapSize();
     window.addEventListener("load", refreshMapSize);
+    window.addEventListener("resize", refreshMapSize);
 
     const sizeObserver = new IntersectionObserver(
       function (entries) {
