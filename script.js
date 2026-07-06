@@ -149,6 +149,43 @@
     }
   }
 
+  function initMap() {
+    const mapEl = document.getElementById("map");
+    if (!mapEl || typeof L === "undefined") return;
+
+    const center = [25.0339, 121.5645];
+
+    const map = L.map(mapEl, {
+      scrollWheelZoom: false,
+    }).setView(center, 14);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+
+    L.marker(center).addTo(map);
+
+    function refreshMapSize() {
+      map.invalidateSize();
+    }
+
+    window.addEventListener("load", refreshMapSize);
+
+    const sizeObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            refreshMapSize();
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    sizeObserver.observe(mapEl);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     if (themeToggle) {
@@ -158,5 +195,6 @@
     initSmoothScroll();
     initReveal();
     initYear();
+    initMap();
   });
 })();
